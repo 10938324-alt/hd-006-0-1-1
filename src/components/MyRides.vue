@@ -94,7 +94,7 @@
         </div>
       </section>
 
-      <section class="toolbar my-rides__filters" aria-label="我的拼车筛选">
+      <section class="toolbar my-rides__filters" aria-label="我的拼车筛选（按状态和发布时间）">
         <label>
           <span>状态</span>
           <select v-model="filters.status">
@@ -107,20 +107,20 @@
         </label>
 
         <label>
-          <span>起始日期</span>
+          <span>发布起始</span>
           <input v-model="filters.startDate" type="date" />
         </label>
 
         <label>
-          <span>结束日期</span>
+          <span>发布结束</span>
           <input v-model="filters.endDate" type="date" />
         </label>
 
         <div class="preset-row">
-          <span class="preset-label">快捷选择</span>
-          <button type="button" :class="{ active: activePreset === '7days' }" @click="applyPreset('7days')">近 7 天</button>
-          <button type="button" :class="{ active: activePreset === '30days' }" @click="applyPreset('30days')">近 30 天</button>
-          <button type="button" :class="{ active: activePreset === '90days' }" @click="applyPreset('90days')">近 90 天</button>
+          <span class="preset-label">发布时间</span>
+          <button type="button" :class="{ active: activePreset === '7days' }" @click="applyPreset('7days')">近 7 天发布</button>
+          <button type="button" :class="{ active: activePreset === '30days' }" @click="applyPreset('30days')">近 30 天发布</button>
+          <button type="button" :class="{ active: activePreset === '90days' }" @click="applyPreset('90days')">近 90 天发布</button>
         </div>
 
         <button class="ghost-button" type="button" @click="handleReset">清空</button>
@@ -223,7 +223,7 @@
 
       <section v-if="filteredMyRides.length === 0 && myRides.length > 0" class="empty-state empty-state--small">
         <h2>当前筛选条件下没有匹配的拼车</h2>
-        <p>试试调整状态或日期范围。</p>
+        <p>试试调整状态或发布时间范围。</p>
       </section>
     </template>
   </section>

@@ -84,7 +84,7 @@ export function useRideBoard() {
   const filteredMyRides = computed(() => {
     return myRides.value.filter((ride) => {
       const matchesStatus = myRidesFilters.status === 'all' || ride.status === myRidesFilters.status;
-      const matchesDateRange = isWithinDateRange(ride.departureTime, myRidesFilters.startDate, myRidesFilters.endDate);
+      const matchesDateRange = isWithinDateRange(ride.createdAt, myRidesFilters.startDate, myRidesFilters.endDate);
       return matchesStatus && matchesDateRange;
     });
   });
