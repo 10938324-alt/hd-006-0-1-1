@@ -11,13 +11,35 @@
       <StatsStrip :rides="rides" />
     </section>
 
+    <nav class="view-tabs" role="tablist" aria-label="页面导航">
+      <button
+        type="button"
+        role="tab"
+        :aria-selected="currentView === 'board'"
+        :class="{ active: currentView === 'board' }"
+        @click="currentView = 'board'"
+      >
+        拼车广场
+      </button>
+      <button
+        type="button"
+        role="tab"
+        :aria-selected="currentView === 'my'"
+        :class="{ active: currentView === 'my' }"
+        @click="currentView = 'my'"
+      >
+        我的拼车
+        <span v-if="myRides.length" class="view-tabs__badge">{{ myRides.length }}</span>
+      </button>
+    </nav>
+
     <div class="workspace">
-      <aside class="sidebar">
+      <aside class="sidebar" v-show="currentView === 'board'">
         <RideForm @submit="handleAddRide" />
         <LeaderboardPanel :profiles="leaderboard" />
       </aside>
 
-      <section class="board-area">
+      <section class="board-area" v-show="currentView === 'board'">
         <RideFilters :filters="filters" />
 
         <div class="board-header">
@@ -42,6 +64,19 @@
           <p>换个目的地关键词、日期或活动标签再试试。</p>
         </section>
       </section>
+
+      <section class="board-area" v-show="currentView === 'my'">
+        <MyRides
+          :filters="myRidesFilters"
+          :myRides="myRides"
+          :myReviews="myReviews"
+          :filteredMyRides="filteredMyRides"
+          :myRidesByStatus="myRidesByStatus"
+          :myReviewStats="myReviewStats"
+          :resetFilters="resetMyRidesFilters"
+          @select="selectedRideId = $event.id"
+        />
+      </section>
     </div>
 
     <RideDetailModal
@@ -58,6 +93,7 @@
 <script setup>
 import { computed, ref } from 'vue';
 import LeaderboardPanel from './components/LeaderboardPanel.vue';
+import MyRides from './components/MyRides.vue';
 import RideCard from './components/RideCard.vue';
 import RideDetailModal from './components/RideDetailModal.vue';
 import RideFilters from './components/RideFilters.vue';
@@ -67,15 +103,23 @@ import { useRideBoard } from './composables/useRideBoard';
 
 const {
   filters,
+  myRidesFilters,
   rides,
   filteredRides,
   profiles,
   leaderboard,
+  myRides,
+  myReviews,
+  filteredMyRides,
+  myRidesByStatus,
+  myReviewStats,
+  resetMyRidesFilters,
   addRide,
   addReview,
   updateRideStatus,
 } = useRideBoard();
 
+const currentView = ref('board');
 const selectedRideId = ref('');
 const selectedRide = computed(() => rides.value.find((ride) => ride.id === selectedRideId.value));
 
@@ -93,6 +137,7 @@ function getProfile(profileId) {
 
 function handleAddRide(payload) {
   addRide(payload);
+  currentView.value = 'my';
 }
 
 function handleAddReview(rideId, review) {

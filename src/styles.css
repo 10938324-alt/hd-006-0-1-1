@@ -598,3 +598,466 @@ dd {
     padding: 18px;
   }
 }
+
+.view-tabs {
+  display: flex;
+  gap: 4px;
+  margin-top: 24px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(23, 33, 31, 0.1);
+  border-radius: 8px;
+}
+
+.view-tabs button {
+  position: relative;
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 10px 22px;
+  color: #5c6864;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  font-weight: 800;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.view-tabs button:hover {
+  background: rgba(31, 111, 96, 0.06);
+}
+
+.view-tabs button.active {
+  color: #fff;
+  background: #1f6f60;
+}
+
+.view-tabs__badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  font-size: 0.76rem;
+  font-weight: 900;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.view-tabs button:not(.active) .view-tabs__badge {
+  color: #1f6f60;
+  background: rgba(31, 111, 96, 0.1);
+}
+
+.my-rides {
+  display: grid;
+  gap: 20px;
+}
+
+.my-rides__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+}
+
+.my-rides__header h2 {
+  margin: 4px 0 0;
+  font-size: 2rem;
+}
+
+.overview-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.stat-card {
+  min-width: 92px;
+  padding: 14px 18px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(23, 33, 31, 0.1);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(32, 42, 39, 0.06);
+}
+
+.stat-card strong {
+  display: block;
+  color: #1f6f60;
+  font-size: 1.75rem;
+  font-weight: 950;
+  line-height: 1;
+}
+
+.stat-card span {
+  display: block;
+  margin-top: 6px;
+  color: #66736f;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.review-summary {
+  display: grid;
+  gap: 18px;
+}
+
+.trend-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.trend-badge[data-trend="up"] {
+  color: #1f7a4f;
+  background: rgba(31, 122, 79, 0.12);
+}
+
+.trend-badge[data-trend="down"] {
+  color: #b2401f;
+  background: rgba(178, 64, 31, 0.12);
+}
+
+.trend-badge[data-trend="stable"] {
+  color: #5c6864;
+  background: rgba(92, 104, 100, 0.12);
+}
+
+.trend-icon {
+  font-size: 1.05rem;
+  font-weight: 950;
+}
+
+.review-summary__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr) minmax(0, 220px);
+  gap: 22px;
+  align-items: start;
+}
+
+.rating-hero {
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  text-align: center;
+  background: #f7faf8;
+  border-radius: 8px;
+}
+
+.rating-hero__number {
+  color: #1f6f60;
+  font-size: 4rem;
+  font-weight: 950;
+  line-height: 1;
+}
+
+.rating-hero__stars {
+  margin-top: 6px;
+  color: #c8d4cd;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+}
+
+.rating-hero__stars .filled {
+  color: #d26233;
+}
+
+.rating-hero__meta {
+  margin: 10px 0 0;
+  color: #66736f;
+  font-size: 0.86rem;
+}
+
+.rating-distribution {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.rating-distribution__row {
+  display: grid;
+  grid-template-columns: 44px 1fr 32px;
+  gap: 10px;
+  align-items: center;
+}
+
+.rating-distribution__label {
+  color: #5c6864;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.rating-distribution__bar {
+  height: 8px;
+  background: #edf2ef;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.rating-distribution__fill {
+  height: 100%;
+  background: linear-gradient(90deg, #d26233, #e08a5d);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.rating-distribution__count {
+  color: #66736f;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.trend-breakdown {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  background: #f7faf8;
+  border-radius: 8px;
+  align-content: start;
+}
+
+.trend-breakdown__title {
+  margin: 0 0 4px;
+  color: #17211f;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.trend-breakdown__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #66736f;
+  font-size: 0.86rem;
+}
+
+.trend-breakdown__row strong {
+  color: #17211f;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.trend-breakdown__row--diff[data-trend="up"] strong {
+  color: #1f7a4f;
+}
+
+.trend-breakdown__row--diff[data-trend="down"] strong {
+  color: #b2401f;
+}
+
+.trend-breakdown__row--diff[data-trend="stable"] strong {
+  color: #5c6864;
+}
+
+.recent-reviews {
+  margin-top: 8px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(23, 33, 31, 0.08);
+}
+
+.recent-reviews__title {
+  margin: 0 0 12px;
+  color: #17211f;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.review-list__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.review-list__ride {
+  color: #66736f;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.review-list article small {
+  display: block;
+  margin-top: 6px;
+  color: #8a9691;
+  font-size: 0.76rem;
+}
+
+.my-rides__filters {
+  grid-template-columns: 160px 160px 160px auto auto;
+  align-items: end;
+  gap: 14px;
+  padding: 18px;
+}
+
+.preset-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.preset-label {
+  color: #5c6864;
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-right: 2px;
+}
+
+.preset-row button {
+  min-height: 36px;
+  padding: 6px 12px;
+  color: #5c6864;
+  background: #fff;
+  border: 1px solid rgba(23, 33, 31, 0.13);
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: all 0.15s ease;
+}
+
+.preset-row button:hover {
+  border-color: rgba(31, 111, 96, 0.3);
+}
+
+.preset-row button.active {
+  color: #fff;
+  background: #1f6f60;
+  border-color: #1f6f60;
+}
+
+.ride-group {
+  display: grid;
+  gap: 14px;
+}
+
+.ride-group__header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.ride-group__header h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.ride-group--active .ride-group__header h3 {
+  color: #1f6f60;
+}
+
+.ride-group--completed .ride-group__header h3 {
+  color: #5f6670;
+}
+
+.ride-group__count {
+  color: #66736f;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.ride-card--active {
+  border-left: 4px solid #1f6f60;
+}
+
+.ride-card--completed {
+  border-left: 4px solid #a0a7b0;
+  opacity: 0.9;
+  background: rgba(247, 250, 248, 0.92);
+}
+
+.ride-card--completed h3 {
+  color: #4a5552;
+}
+
+.ride-card--completed .meta-grid span,
+.ride-card--completed .route-line {
+  color: #7a8783;
+}
+
+.review-summary-inline {
+  color: #52615d;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.empty-state--small {
+  min-height: 160px;
+}
+
+@media (max-width: 1120px) {
+  .my-rides__header {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .review-summary__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .trend-breakdown {
+    grid-column: 1 / -1;
+  }
+
+  .my-rides__filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .preset-row {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .view-tabs {
+    overflow-x: auto;
+  }
+
+  .view-tabs button {
+    min-height: 40px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+
+  .my-rides__header h2 {
+    font-size: 1.5rem;
+  }
+
+  .overview-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .review-summary__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .my-rides__filters {
+    grid-template-columns: 1fr;
+  }
+
+  .rating-hero__number {
+    font-size: 3rem;
+  }
+
+  .review-list__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .review-list__ride {
+    white-space: normal;
+  }
+}

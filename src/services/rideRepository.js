@@ -1,5 +1,5 @@
 import { defaultState } from './seedData';
-import { loadState, saveState } from './storage';
+import { loadState, saveState, loadCurrentUserId, saveCurrentUserId } from './storage';
 import { getAverageRating, getCreditScore, getPositiveRate, getRankingScore } from '../utils/scoring';
 
 function createId(prefix) {
@@ -8,6 +8,7 @@ function createId(prefix) {
 
 export function createRideRepository() {
   let state = loadState(defaultState);
+  let currentUserId = loadCurrentUserId();
 
   function persist(nextState) {
     state = nextState;
@@ -19,8 +20,25 @@ export function createRideRepository() {
     return state;
   }
 
+  function getCurrentUserId() {
+    return currentUserId;
+  }
+
+  function setCurrentUserId(userId) {
+    currentUserId = userId;
+    saveCurrentUserId(userId);
+    return userId;
+  }
+
+  function ensureCurrentUser(name) {
+    if (currentUserId) return currentUserId;
+    const newId = createId('user');
+    setCurrentUserId(newId);
+    return newId;
+  }
+
   function addRide(payload) {
-    const publisherId = createId('user');
+    const publisherId = ensureCurrentUser(payload.publisherName);
     const ride = {
       id: createId('ride'),
       publisherId,
@@ -81,6 +99,27 @@ export function createRideRepository() {
     });
   }
 
+  function getRidesByPublisher(publisherId) {
+    return state.rides.filter((ride) => ride.publisherId === publisherId);
+  }
+
+  function getReviewsForUser(userId) {
+    const reviews = [];
+    state.rides.forEach((ride) => {
+      ride.reviews.forEach((review) => {
+        if (review.targetUserId === userId) {
+          reviews.push({
+            ...review,
+            rideId: ride.id,
+            rideTitle: `${ride.origin} → ${ride.destination}`,
+            rideDepartureTime: ride.departureTime,
+          });
+        }
+      });
+    });
+    return reviews.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  }
+
   function getProfiles(rides = state.rides) {
     const profiles = new Map();
 
@@ -110,6 +149,11 @@ export function createRideRepository() {
 
   return {
     getState,
+    getCurrentUserId,
+    setCurrentUserId,
+    ensureCurrentUser,
+    getRidesByPublisher,
+    getReviewsForUser,
     addRide,
     addReview,
     updateRideStatus,
